@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pythagoras Tergeneralisasi — Popup</title>
+
+  <style>
+    :root{
+      --bg: #0f172a;
+      --card: #0b1220;
+      --accent: #38bdf8;
+      --text: #e6eef8;
+      --muted: #9fb7cc;
+    }
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#071025 0%, #083047 100%);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .btn-open{
+      background: linear-gradient(90deg,var(--accent), #60a5fa);
+      border: none;
+      color: #022f40;
+      padding: 12px 18px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(8,30,48,0.45);
+      transition: transform .12s ease, box-shadow .12s;
+    }
+    .btn-open:active{ transform: translateY(1px) scale(.998); }
+
+    .modal-overlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(2,6,23,0.6);
+      display: none;
+      align-items:center;
+      justify-content:center;
+      z-index: 1200;
+      padding: 28px;
+    }
+    .modal-overlay.open{
+      display:flex;
+      animation: fadeIn .16s ease;
+    }
+    @keyframes fadeIn { from{ opacity:0 } to{ opacity:1 } }
+
+    .modal{
+      width: min(920px, 96vw);
+      max-height: 86vh;
+      overflow: auto;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 18px 60px rgba(2,8,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+      color: var(--text);
+    }
+    .modal header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .modal h2{ margin:0; font-size:1.15rem; color: #f8fafc; }
+    .modal .muted{ color: var(--muted); font-size:0.95rem; }
+
+    .close-btn{
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.06);
+      color: var(--text);
+      padding:6px 10px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .content p{ margin: 0.65rem 0; line-height:1.55; color: #dbeafe; }
+    .content pre{
+      background: rgba(255,255,255,0.02);
+      padding:12px;
+      border-radius:8px;
+      overflow:auto;
+      color: #e6eef8;
+    }
+
+    .modal footer{ margin-top: 12px; display:flex; justify-content:flex-end; gap:8px; align-items:center; }
+    .hint{ color:var(--muted); font-size:0.9rem; }
+  </style>
+
+  <!-- MathJax -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(','\\)'], ['$', '$']], displayMath: [['\\[','\\]'], ['$$','$$']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+  <button class="btn-open" id="openBtn" aria-haspopup="dialog" aria-controls="pythModal">
+    Tampilkan Teorema Pythagoras Tergeneralisasi
+  </button>
+
+  <div class="modal-overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="pythModal">
+      <header>
+        <div>
+          <h2 id="modalTitle">Teorema Pythagoras Tergeneralisasi</h2>
+          <div class="muted">Jika Anda memiliki himpunan ortonormal, kuadrat norma jumlahnya sama dengan jumlah kuadrat normanya.</div>
+        </div>
+        <div>
+          <button class="close-btn" id="closeBtn" aria-label="Tutup">Tutup ✕</button>
+        </div>
+      </header>
+
+      <section class="content" aria-live="polite">
+        <p><strong>Pernyataan:</strong></p>
+        <p>
+          Jika \(\{u_1,\dots,u_n\}\) adalah himpunan ortonormal di ruang hasil kali dalam \((V,\sigma)\), maka
+        </p>
+        <p style="text-align:center; font-weight:700; font-size:1.05rem;">
+          \[
+            \big\|u_1+\cdots+u_n\big\|^2 \;=\; \|u_1\|^2+\cdots+\|u_n\|^2.
+          \]
+        </p>
+
+        <p><strong>Bukti:</strong></p>
+        <p>Kita mulai dari definisi norma yang diinduksi oleh produk dalam:</p>
+        \[
+          \|u_1+\cdots+u_n\|^2 = \sigma(u_1+\cdots+u_n,\;u_1+\cdots+u_n).
+        \]
+        <p>Kembangkan dengan linearitas:</p>
+        \[
+          \|u_1+\cdots+u_n\|^2 = \sum_{i=1}^n\sum_{j=1}^n \sigma(u_i,u_j).
+        \]
+        <p>Karena ortonormal: \(\sigma(u_i,u_j)=0\) untuk \(i\neq j\). Jadi:</p>
+        <p style="text-align:center; font-weight:700;">
+          \[
+            \|u_1+\cdots+u_n\|^2 = \sum_{i=1}^n \sigma(u_i,u_i) = \sum_{i=1}^n \|u_i\|^2.
+          \]
+        </p>
+      </section>
+
+      <footer>
+        <div class="hint">Tekan Esc atau klik di luar modal untuk menutup.</div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const openBtn = document.getElementById('openBtn');
+      const overlay = document.getElementById('overlay');
+      const closeBtn = document.getElementById('closeBtn');
+      const modal = document.getElementById('pythModal');
+
+      function openModal(){
+        overlay.classList.add('open');
+        openBtn.style.display = "none";
+        if (window.MathJax && window.MathJax.typesetPromise){
+          MathJax.typesetPromise([modal]).catch(()=>{});
+        }
+        closeBtn.focus();
+      }
+
+      function closeModal(){
+        overlay.classList.remove('open');
+        openBtn.style.display = "inline-block";
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+
+      overlay.addEventListener('click', (ev) => {
+        if (ev.target === overlay) closeModal();
+      });
+
+      window.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
